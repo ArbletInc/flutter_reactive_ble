@@ -14,7 +14,14 @@ dependencies:
   flutter:
     sdk: flutter
   protobuf: ^3.0.0
-  reactive_ble_platform_interface: ^5.4.0
+  # Resolved from this repository for the same reason as in flutter_reactive_ble.
+  # The URL and ref must match the ones there, or pub sees two different sources
+  # for the same package.
+  reactive_ble_platform_interface:
+    git:
+      url: git@github.com:ArbletInc/flutter_reactive_ble.git
+      path: packages/reactive_ble_platform_interface
+      ref: dev
 
 dev_dependencies:
   build_runner: ^2.3.3
