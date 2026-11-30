@@ -33,7 +33,9 @@ rootProject.allprojects {
 
 apply plugin: 'com.android.library'
 apply plugin: 'com.google.protobuf'
-apply plugin: 'kotlin-android'
+// Kotlin Gradle Plugin(kotlin-android)は当てない。アプリが AGP 9 の組み込みの Kotlin を使うときは AGP が、
+// そうでないときは Flutter の Gradle プラグインが Kotlin のコンパイルを用意する(本家 5.6.0 と同じ)。
+// buildscript の KGP は、detekt と kotlin-stdlib の版指定のために残す。
 apply plugin: "io.gitlab.arturbosch.detekt"
 apply plugin: "de.mannodermaus.android-junit5"
 
@@ -67,9 +69,11 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+}
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_1_8.toString()
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8
     }
 }
 

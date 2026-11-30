@@ -6,7 +6,9 @@ homepage: https://github.com/PhilipsHue/flutter_reactive_ble
 environment:
   sdk: ">=2.12.0 <3.0.0"
   # Package.swift depends on the FlutterFramework package that Flutter 3.41+ generates.
-  flutter: ">=3.41.0"
+  # The Android build no longer applies the Kotlin Gradle Plugin itself and relies on the
+  # built-in Kotlin support in Flutter 3.44+, which applies it to plugins that do not.
+  flutter: ">=3.44.0"
 
 dependencies:
   flutter:
