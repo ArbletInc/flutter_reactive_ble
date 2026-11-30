@@ -2,6 +2,9 @@ name: reactive_ble_mobile
 description: Official Android and iOS implementation for the flutter_reactive_ble plugin.
 version: 5.4.0
 homepage: https://github.com/PhilipsHue/flutter_reactive_ble
+# This fork is consumed by git and never published to pub.dev. Packages that can
+# be published cannot have git dependencies (analyzer: invalid_dependency).
+publish_to: none
 
 environment:
   sdk: ">=2.12.0 <3.0.0"
