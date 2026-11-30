@@ -38,7 +38,9 @@ apply plugin: "io.gitlab.arturbosch.detekt"
 apply plugin: "de.mannodermaus.android-junit5"
 
 android {
-    compileSdkVersion 33
+    // AGP 9 では、ライブラリも依存先の AAR が求める compileSdk 以上でないとビルドが止まる
+    // (androidx.core 1.13 などは 34 以上)。Flutter 3.47 の既定と同じ 36 にする。
+    compileSdkVersion 36
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
         test.java.srcDirs += 'src/test/kotlin'
